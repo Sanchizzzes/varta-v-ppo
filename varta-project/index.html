@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЦЕНТР ВАРТА | ССО ПсО</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto+Mono:wght@500;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-black: #050608;
+            --card-gray: #11141a;
+            --uaf-gold: #d4af37;
+            --uaf-blue: #00aaff;
+            --text-white: #ffffff;
+            --text-dim: #a0a6ac;
+            --border: #2d343c;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-white);
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .logo { font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 1.5px; }
+
+        header {
+            background: var(--card-gray);
+            border-bottom: 3px solid var(--uaf-gold);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+        .logo { font-size: 1.5rem; color: var(--uaf-gold); border: 2px solid var(--uaf-gold); padding: 5px 15px; }
+        
+        nav ul { list-style: none; display: flex; gap: 20px; padding: 0; margin: 0; }
+        nav a { text-decoration: none; color: #fff; font-family: 'Oswald', sans-serif; font-size: 0.9rem; cursor: pointer; transition: 0.3s; }
+        nav a:hover { color: var(--uaf-blue); }
+
+        .container { display: grid; grid-template-columns: 320px 1fr; gap: 30px; max-width: 1400px; margin: 40px auto; padding: 0 20px; }
+
+        /* САЙДБАР */
+        .sidebar { position: sticky; top: 100px; height: fit-content; }
+        .widget { background: var(--card-gray); border: 1px solid var(--border); padding: 20px; margin-bottom: 25px; }
+        .widget h3 { font-size: 1rem; color: var(--uaf-blue); margin-top: 0; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+
+        .timer-display { display: flex; gap: 10px; margin-top: 15px; }
+        .t-box { background: #000; border: 1px solid var(--uaf-blue); padding: 10px; flex: 1; text-align: center; }
+        .t-box span { display: block; font-family: 'Roboto Mono', monospace; font-size: 1.5rem; color: var(--uaf-blue); }
+        .t-box p { font-size: 0.6rem; color: var(--text-dim); margin: 0; text-transform: uppercase; }
+
+        .sidebar-input { width: 100%; padding: 10px; background: #000; border: 1px solid var(--border); color: #fff; box-sizing: border-box; }
+        .sidebar-list { padding-left: 15px; font-size: 0.9rem; line-height: 2; }
+        .sidebar-list a { color: var(--uaf-gold); text-decoration: none; cursor: pointer; }
+
+        /* ГОЛОВНИЙ ЛІЧИЛЬНИК НА СТОРІНЦІ */
+        .hero-counter-main {
+            background: linear-gradient(135deg, #0d1117 0%, #050608 100%);
+            padding: 40px; border: 1px solid var(--uaf-gold);
+            text-align: center; margin-bottom: 40px;
+        }
+        .main-timer { display: flex; justify-content: center; gap: 20px; margin: 25px 0; }
+        .mt-unit { background: #11141a; padding: 20px; border-bottom: 4px solid var(--uaf-blue); min-width: 110px; }
+        .mt-unit span { font-family: 'Roboto Mono', monospace; font-size: 3.5rem; font-weight: 700; color: #fff; display: block; }
+        .mt-unit p { margin: 5px 0 0; color: var(--uaf-blue); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* КОНТЕНТ */
+        main { background: var(--card-gray); border: 1px solid var(--border); padding: 50px; min-height: 600px; }
+        .page { display: none; }
+        .page.active { display: block; animation: fadeIn 0.4s ease; }
+
+        h1 { font-size: 2.5rem; color: var(--uaf-gold); border-left: 8px solid var(--uaf-blue); padding-left: 20px; margin-bottom: 30px; }
+        p { font-size: 1.1rem; text-align: justify; color: #d1d1d1; margin-bottom: 25px; }
+
+        /* КОНТАКТИ */
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 30px; }
+        .phone-lines { background: #000; padding: 25px; border-left: 5px solid var(--uaf-blue); }
+        .phone-item { margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+        .p-label { display: block; color: var(--uaf-gold); font-size: 0.8rem; font-family: 'Oswald'; margin-bottom: 5px; }
+        .p-num { font-family: 'Roboto Mono', monospace; font-size: 1.6rem; color: #fff; font-weight: bold; }
+
+        .uaf-input { width: 100%; padding: 12px; background: #1c2128; border: 1px solid var(--border); color: #fff; margin-bottom: 15px; font-family: inherit; box-sizing: border-box; }
+        .uaf-btn { background: var(--uaf-gold); border: none; padding: 15px; color: #000; font-family: 'Oswald', sans-serif; font-weight: 700; cursor: pointer; width: 100%; text-transform: uppercase; transition: 0.3s; }
+        .uaf-btn:hover { background: #fff; letter-spacing: 2px; }
+
+        footer { background: #000; padding: 50px; border-top: 3px solid var(--uaf-gold); text-align: center; margin-top: 80px; }
+        .footer-slogan { font-family: 'Oswald', sans-serif; font-size: 1.5rem; color: var(--uaf-blue); letter-spacing: 5px; margin-bottom: 20px; }
+        .footer-links a { color: var(--text-dim); text-decoration: none; margin: 0 15px; font-family: 'Oswald'; font-size: 0.9rem; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 900px) {
+            .container { grid-template-columns: 1fr; }
+            .sidebar { position: static; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">ЦЕНТР "ВАРТА" // ССО</div>
+        <nav>
+            <ul>
+                <li><a onclick="showPage('home')">Головна</a></li>
+                <li><a onclick="showPage('analyt')">Аналітика</a></li>
+                <li><a onclick="showPage('truth')">Фейк-Контроль</a></li>
+                <li><a onclick="showPage('tech')">Технології</a></li>
+                <li><a onclick="showPage('heroes')">Героїзм</a></li>
+                <li><a onclick="showPage('contacts')">Зв'язок</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="widget">
+                <h3>Час спротиву</h3>
+                <div class="timer-display">
+                    <div class="t-box"><span id="side-days">0</span><p>Днів</p></div>
+                    <div class="t-box"><span id="side-hours">0</span><p>Год</p></div>
+                </div>
+                <p style="font-size: 0.7rem; color: var(--uaf-blue); margin-top: 10px; text-align: center;">Домінування в інфопросторі</p>
+            </div>
+
+            <div class="widget">
+                <h3>Пошук</h3>
+                <input type="text" placeholder="Знайти наратив..." class="sidebar-input">
+            </div>
+
+            <div class="widget">
+                <h3>Оперативні вектори</h3>
+                <ul class="sidebar-list">
+                    <li><a onclick="showPage('analyt')">Операція "Ментальний Щит"</a></li>
+                    <li><a onclick="showPage('truth')">Детекція фейків ворога</a></li>
+                    <li><a onclick="showPage('tech')">Кібер-спроможність</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main id="content-area">
+            <section id="home" class="page active">
+                <div class="hero-counter-main">
+                    <h2>Ми тримаємо стрій вже:</h2>
+                    <div class="main-timer">
+                        <div class="mt-unit"><span id="m-days">0</span><p>Днів</p></div>
+                        <div class="mt-unit"><span id="m-hours">0</span><p>Годин</p></div>
+                        <div class="mt-unit"><span id="m-mins">0</span><p>Хвилин</p></div>
+                    </div>
+                    <p style="color: var(--uaf-gold); font-weight: bold;">Повномасштабного професійного захисту держави</p>
+                </div>
+
+                <h1>Місія: Формування стійкості нації</h1>
+                <p>Збройні Сили України — це гарант стабільності та майбутнього. В умовах гібридної агресії підрозділи ПсО ССО створюють фундамент впевненості, трансформуючи бойовий досвід у національну гордість. Ми працюємо над тим, щоб кожен громадянин відчував силу професіоналізму нашого війська.</p>
+                <p>Позитивний імідж армії будується на реальних справах та прозорій комунікації. Ми забезпечуємо ментальну безпеку, нейтралізуючи ворожий вплив і зміцнюючи віру в неминучу перемогу. Ваша підтримка — це частина нашої спільної стратегії успіху.</p>
+            </section>
+
+            <section id="analyt" class="page">
+                <h1>Аналітика: Вектори когнітивної переваги</h1>
+                <p>Аналітичний центр ССО проводить цілодобовий моніторинг інформаційних загроз. Ми аналізуємо методики ворога, щоб діяти на випередження. Наші звіти базуються на верифікованих фактах та глибокому розумінні психології мас.</p>
+                <p>Розуміння стратегії ворога дозволяє нам будувати ефективний захист. Ми транслюємо лише достовірну інформацію, яка допомагає суспільству зберігати холодний розум у найскладніші моменти.</p>
+            </section>
+
+            <section id="truth" class="page">
+                <h1>Контрпропаганда: Деконструкція брехні</h1>
+                <p>Ворог намагається отруїти нашу свідомість фейками. Ми надаємо інструменти для їх миттєвого розпізнавання. Цифрова гігієна — це зброя кожного українця. Кожне спростування зміцнює наш внутрішній фронт.</p>
+                <p>Вивчаючи алгоритми маніпуляцій, ми стаємо невразливими. Наш центр викриває джерела дезінформації, повертаючи суспільству контроль над реальністю. Довіряйте лише перевіреним джерелам ЗСУ.</p>
+            </section>
+
+            <section id="tech" class="page">
+                <h1>Технології сили: Майбутнє вже тут</h1>
+                <p>ССО використовує передові досягнення науки для захисту України. Від кібер-технологій до роботизованих систем — ми інтегруємо інтелект у кожну операцію. Це робить нашу армію сучасною, гнучкою та непереможною.</p>
+            </section>
+
+            <section id="heroes" class="page">
+                <h1>Героїзм: Професіоналізм понад усе</h1>
+                <p>Справжній герой — це професіонал, який виконує свою роботу з найвищою точністю. Ми розповідаємо історії тих, хто своєю витримкою та майстерністю створює нову історію України. Кожне досягнення — це цеглина у стіні нашої перемоги.</p>
+            </section>
+
+            <section id="contacts" class="page">
+                <h1>Канали оперативного зв'язку</h1>
+                <div class="contact-grid">
+                    <div class="phone-lines">
+                        <h3>Гарячі лінії</h3>
+                        <div class="phone-item">
+                            <span class="p-label">ГОЛОВНИЙ ШТАБ ПсО:</span>
+                            <span class="p-num">0 800 500 410</span>
+                        </div>
+                        <div class="phone-item">
+                            <span class="p-label">ПСИХОЛОГІЧНА ПІДТРИМКА:</span>
+                            <span class="p-num">0 800 505 201</span>
+                        </div>
+                    </div>
+
+                    <div class="feedback-form">
+                        <h3>Зворотний зв'язок</h3>
+                        <form onsubmit="event.preventDefault(); alert('Дані передано до штабу ПсО');">
+                            <select id="anon-toggle" onchange="toggleAnon()" class="uaf-input">
+                                <option value="public">АВТОРИЗОВАНО (З ПІДПИСОМ)</option>
+                                <option value="incognito">ІНКОГНІТО (АНОНІМНО)</option>
+                            </select>
+                            
+                            <div id="personal-fields">
+                                <input type="text" placeholder="Прізвище та Ім'я" class="uaf-input">
+                                <input type="email" placeholder="Email для відповіді" class="uaf-input">
+                            </div>
+
+                            <textarea placeholder="Ваше повідомлення або посилання на фейк..." class="uaf-input" rows="4" required></textarea>
+                            <button type="submit" class="uaf-btn">ВІДПРАВИТИ ДАНІ</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <div class="footer-slogan">ЗНАЄМО. ВПЛИВАЄМО. ПЕРЕМАГАЄМО.</div>
+        <div class="footer-links">
+            <a onclick="showPage('home')">ПРО ІНІЦІАТИВУ</a>
+            <a onclick="showPage('contacts')">КОНТАКТИ</a>
+            <a onclick="showPage('truth')">АРХІВ ПсО</a>
+        </div>
+        <p style="color: var(--text-dim); margin-top: 20px; font-size: 0.8rem;">© 2024 ЦЕНТР ВАРТА // ВІДДІЛ ІНФОРМАЦІЙНИХ ОПЕРАЦІЙ ССО</p>
+    </footer>
+
+    <script>
+        // ФУНКЦІЯ ПЕРЕМИКАННЯ СТОРІНОК
+        function showPage(pageId) {
+            // Сховуємо всі сторінки
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Показуємо потрібну
+            const target = document.getElementById(pageId);
+            if(target) {
+                target.classList.add('active');
+                window.scrollTo(0,0);
+            }
+        }
+
+        // ЛІЧИЛЬНИК (Відлік від 24 лютого 2022, 05:00)
+        function updateTimer() {
+            const startDate = new Date("2022-02-24T05:00:00").getTime();
+            const now = new Date().getTime();
+            const diff = now - startDate;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+            // Оновлення в сайдбарі
+            document.getElementById("side-days").innerText = days;
+            document.getElementById("side-hours").innerText = hours;
+
+            // Оновлення на головній (якщо елементи існують)
+            if(document.getElementById("m-days")) {
+                document.getElementById("m-days").innerText = days;
+                document.getElementById("m-hours").innerText = hours;
+                document.getElementById("m-mins").innerText = mins;
+            }
+        }
+
+        // РЕЖИМ ІНКОГНІТО
+        function toggleAnon() {
+            const isAnon = document.getElementById('anon-toggle').value === 'incognito';
+            document.getElementById('personal-fields').style.display = isAnon ? 'none' : 'block';
+        }
+
+        // Запуск функцій
+        setInterval(updateTimer, 60000);
+        updateTimer();
+    </script>
+</body>
+</html>
